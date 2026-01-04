@@ -4,6 +4,7 @@ import 'package:flutter_openim_sdk/flutter_openim_sdk.dart';
 class OnAdvancedMsgListener {
   Function(Message msg)? onMsgDeleted;
   Function(RevokedInfo info)? onNewRecvMessageRevoked;
+  Function(MessageEditedInfo info)? onNewRecvMessageEdited;
   Function(List<ReadReceiptInfo> list)? onRecvC2CReadReceipt;
   Function(Message msg)? onRecvNewMessage;
   Function(Message msg)? onRecvOfflineNewMessage;
@@ -15,6 +16,7 @@ class OnAdvancedMsgListener {
   OnAdvancedMsgListener({
     this.onMsgDeleted,
     this.onNewRecvMessageRevoked,
+    this.onNewRecvMessageEdited,
     this.onRecvC2CReadReceipt,
     this.onRecvNewMessage,
     this.onRecvOfflineNewMessage,
@@ -28,6 +30,11 @@ class OnAdvancedMsgListener {
   /// Message has been retracted
   void newRecvMessageRevoked(RevokedInfo info) {
     onNewRecvMessageRevoked?.call(info);
+  }
+
+  /// Message has been edited
+  void newRecvMessageEdited(MessageEditedInfo info) {
+    onNewRecvMessageEdited?.call(info);
   }
 
   /// C2C Message Read Receipt

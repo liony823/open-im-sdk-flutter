@@ -544,6 +544,28 @@ class MessageManager {
             "operationID": Utils.checkOperationID(operationID),
           }));
 
+  /// Edit a message
+  /// [conversationID] Conversation ID
+  /// [clientMsgID] Message client ID
+  /// [newContent] New message content after editing
+  /// [contentType] Content type (default is text = 101)
+  Future editMessage({
+    required String conversationID,
+    required String clientMsgID,
+    required String newContent,
+    int contentType = 101,
+    String? operationID,
+  }) =>
+      _channel.invokeMethod(
+          'editMessage',
+          _buildParam({
+            'conversationID': conversationID,
+            'clientMsgID': clientMsgID,
+            'newContent': newContent,
+            'contentType': contentType,
+            "operationID": Utils.checkOperationID(operationID),
+          }));
+
   /// Mark messages as read
   /// [conversationID] Conversation ID
   /// [messageIDList] List of clientMsgIDs of messages to be marked as read

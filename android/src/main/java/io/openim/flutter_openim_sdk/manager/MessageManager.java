@@ -41,6 +41,17 @@ public class MessageManager extends BaseManager {
         );
     }
 
+    public void editMessage(MethodCall methodCall, MethodChannel.Result result) {
+        Open_im_sdk.editMessage(
+                new OnBaseListener(result, methodCall),
+                value(methodCall, "operationID"),
+                value(methodCall, "conversationID"),
+                value(methodCall, "clientMsgID"),
+                value(methodCall, "newContent"),
+                value(methodCall, "contentType")
+        );
+    }
+
     public void deleteMessageFromLocalStorage(MethodCall methodCall, MethodChannel.Result result) {
         Open_im_sdk.deleteMessageFromLocalStorage(
                 new OnBaseListener(result, methodCall),

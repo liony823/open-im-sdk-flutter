@@ -1116,6 +1116,98 @@ class RevokedInfo {
   }
 }
 
+/// Message edit details
+class MessageEditedInfo {
+  /// Editor's ID
+  String? editorID;
+
+  /// Editor's group role [GroupRoleLevel]
+  int? editorRole;
+
+  /// Editor's nickname
+  String? editorNickname;
+
+  /// Message ID
+  String? clientMsgID;
+
+  /// Edit time
+  int? editTime;
+
+  /// Message sending time
+  int? sourceMessageSendTime;
+
+  /// Message sender
+  String? sourceMessageSendID;
+
+  /// Message sender's nickname
+  String? sourceMessageSenderNickname;
+
+  /// Conversation type [ConversationType]
+  int? sessionType;
+
+  /// Message sequence number
+  int? seq;
+
+  /// New content after edit
+  String? newContent;
+
+  /// Content type after edit
+  int? contentType;
+
+  /// Whether edited by admin
+  bool? isAdminEdit;
+
+  MessageEditedInfo({
+    this.editorID,
+    this.editorRole,
+    this.editorNickname,
+    this.clientMsgID,
+    this.editTime,
+    this.sourceMessageSendTime,
+    this.sourceMessageSendID,
+    this.sourceMessageSenderNickname,
+    this.sessionType,
+    this.seq,
+    this.newContent,
+    this.contentType,
+    this.isAdminEdit,
+  });
+
+  MessageEditedInfo.fromJson(Map<String, dynamic> json) {
+    editorID = json['editorID'];
+    editorRole = json['editorRole'];
+    editorNickname = json['editorNickname'];
+    clientMsgID = json['clientMsgID'];
+    editTime = json['editTime'];
+    sourceMessageSendTime = json['sourceMessageSendTime'];
+    sourceMessageSendID = json['sourceMessageSendID'];
+    sourceMessageSenderNickname = json['sourceMessageSenderNickname'];
+    sessionType = json['sessionType'];
+    seq = json['seq'];
+    newContent = json['newContent'];
+    contentType = json['contentType'];
+    isAdminEdit = json['isAdminEdit'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final data = Map<String, dynamic>();
+    data['editorID'] = this.editorID;
+    data['editorRole'] = this.editorRole;
+    data['editorNickname'] = this.editorNickname;
+    data['clientMsgID'] = this.clientMsgID;
+    data['editTime'] = this.editTime;
+    data['sourceMessageSendTime'] = this.sourceMessageSendTime;
+    data['sourceMessageSendID'] = this.sourceMessageSendID;
+    data['sourceMessageSenderNickname'] = this.sourceMessageSenderNickname;
+    data['sessionType'] = this.sessionType;
+    data['seq'] = this.seq;
+    data['newContent'] = this.newContent;
+    data['contentType'] = this.contentType;
+    data['isAdminEdit'] = this.isAdminEdit;
+    return data;
+  }
+}
+
 class AdvancedMessage {
   List<Message>? messageList;
   bool? isEnd;

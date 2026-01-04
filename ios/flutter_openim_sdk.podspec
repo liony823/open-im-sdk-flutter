@@ -17,7 +17,9 @@ A new Flutter project.
   s.dependency 'Flutter'
   s.platform = :ios, '11.0'
 
-  s.dependency 'OpenIMSDKCore','3.8.3-hotfix.10'
+  # 使用本地 xcframework 替代 CocoaPods 依赖
+  s.vendored_frameworks = 'Framework/OpenIMCore.xcframework'
+  # s.dependency 'OpenIMSDKCore','3.8.3-hotfix.10'
   s.static_framework = true
   s.library = 'resolv'
 

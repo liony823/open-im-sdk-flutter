@@ -137,6 +137,32 @@ class IMManager {
               var info = Utils.toObj(value, (map) => RevokedInfo.fromJson(map));
               messageManager.msgListener.newRecvMessageRevoked(info);
               break;
+            case 'onNewRecvMessageEdited':
+              var value = call.arguments['data']['messageEdited'];
+              // SDK now returns the full Message object (as JSON string) instead of MessageEditedInfo
+              try {
+                final msg = Utils.toObj(value, (map) => Message.fromJson(map));
+                // Convert Message to MessageEditedInfo for backward compatibility with SDK listener interface
+                var info = MessageEditedInfo(
+                  clientMsgID: msg.clientMsgID,
+                  seq: msg.seq,
+                  newContent: msg.textElem?.content ?? '',
+                  contentType: msg.contentType,
+                  editTime: msg.sendTime,
+                );
+                messageManager.msgListener.newRecvMessageEdited(info);
+                // Note: The full Message object is available in 'msg' if needed
+                // App layer can access it through the MessageEditedInfo or by querying the message
+              } catch (e) {
+                // Fallback: try to parse as MessageEditedInfo for backward compatibility
+                try {
+                  var info = Utils.toObj(value, (map) => MessageEditedInfo.fromJson(map));
+                  messageManager.msgListener.newRecvMessageEdited(info);
+                } catch (e2) {
+                  print('Failed to parse onNewRecvMessageEdited: $e, $e2');
+                }
+              }
+              break;
             case 'onRecvC2CReadReceipt':
               var value = call.arguments['data']['msgReceiptList'];
               var list = Utils.toList(value, (map) => ReadReceiptInfo.fromJson(map));

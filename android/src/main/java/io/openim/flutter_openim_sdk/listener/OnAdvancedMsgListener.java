@@ -30,6 +30,14 @@ public class OnAdvancedMsgListener implements open_im_sdk_callback.OnAdvancedMsg
     }
 
     @Override
+    public void onNewRecvMessageEdited(String s) {
+        final Map<String, String> values = new ArrayMap<>();
+        values.put("id", id);
+        values.put("messageEdited", s);
+        CommonUtil.emitEvent("advancedMsgListener", "onNewRecvMessageEdited", values);
+    }
+
+    @Override
     public void onRecvC2CReadReceipt(String s) {
         final Map<String, String> values = new ArrayMap<>();
         values.put("id", id);

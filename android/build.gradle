@@ -16,6 +16,10 @@ rootProject.allprojects {
     repositories {
         google()
         mavenCentral()
+        // 添加本地 AAR 仓库
+        flatDir {
+            dirs project(':flutter_openim_sdk').file('libs')
+        }
     }
 }
 
@@ -36,7 +40,9 @@ android {
     }
 
     dependencies {
-        implementation 'io.openim:core-sdk:3.8.3-patch10@aar'
+        // 使用 flatDir 方式引用本地 AAR
+        implementation(name: 'open_im_sdk', ext: 'aar')
+        // implementation 'io.openim:core-sdk:3.8.3-patch10@aar'
         testImplementation("junit:junit:4.13.2")
         testImplementation("org.mockito:mockito-core:5.0.0")
     }
